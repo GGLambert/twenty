@@ -6,6 +6,7 @@ import { OAuth2ClientManagerModule } from 'src/modules/connected-account/oauth2-
 import { MessagingCommonModule } from 'src/modules/messaging/common/messaging-common.module';
 import { MessagingIMAPDriverModule } from 'src/modules/messaging/message-import-manager/drivers/imap/messaging-imap-driver.module';
 import { MessagingImportManagerModule } from 'src/modules/messaging/message-import-manager/messaging-import-manager.module';
+import { OnboardingRecentMessagesImportJob } from 'src/modules/onboarding-recent-messages-import/jobs/onboarding-recent-messages-import.job';
 import { GmailRecentMessagesService } from 'src/modules/onboarding-recent-messages-import/services/gmail-recent-messages.service';
 import { ImapRecentMessagesService } from 'src/modules/onboarding-recent-messages-import/services/imap-recent-messages.service';
 import { MicrosoftRecentMessagesService } from 'src/modules/onboarding-recent-messages-import/services/microsoft-recent-messages.service';
@@ -21,6 +22,7 @@ import { RecentMessagesService } from 'src/modules/onboarding-recent-messages-im
     MessagingImportManagerModule,
   ],
   providers: [
+    OnboardingRecentMessagesImportJob,
     GmailRecentMessagesService,
     MicrosoftRecentMessagesService,
     ImapRecentMessagesService,
