@@ -91,9 +91,16 @@ export class OnboardingRecentMessagesImportService {
             messageExternalIds.length,
           );
 
-          await this.messageChannelSyncStatusService.markAsMessagesListFetchPending(
-            [messageChannel.id],
-            workspaceId,
+          await this.messageChannelRepository.update(
+            {
+              id: messageChannel.id,
+              workspaceId,
+              syncStage: MessageChannelSyncStage.MESSAGES_IMPORT_PENDING,
+            },
+            {
+              syncStage: MessageChannelSyncStage.MESSAGE_LIST_FETCH_PENDING,
+              syncStageStartedAt: null,
+            },
           );
 
           this.logger.log(
