@@ -3,8 +3,11 @@ import {
   MessageChannelSyncStage,
 } from 'twenty-shared/types';
 
+import { type CacheStorageService } from 'src/engine/core-modules/cache-storage/services/cache-storage.service';
+import { CacheStorageNamespace } from 'src/engine/core-modules/cache-storage/types/cache-storage-namespace.enum';
 import { MessageChannelEntity } from 'src/engine/metadata-modules/message-channel/entities/message-channel.entity';
 import { type MessageChannelSyncStatusService } from 'src/modules/messaging/common/services/message-channel-sync-status.service';
+import { type OnboardingRecentMessagesImportService } from 'src/modules/onboarding-recent-messages-import/services/onboarding-recent-messages-import.service';
 
 import { getGmailMessageSubject } from 'test/integration/google/mocks/gmail-message-subject.util';
 import { gmailMessage } from 'test/integration/google/mocks/gmail-message.util';
@@ -32,7 +35,7 @@ describe('Gmail onboarding recent messages import (integration)', () => {
   ];
   const expectedSubjects = sentMessages.map(getGmailMessageSubject).sort();
 
-  setupGoogleMock({ handle: HANDLE, inbox: sentMessages });
+  const gmail = setupGoogleMock({ handle: HANDLE, inbox: sentMessages });
 
   let channel: Awaited<ReturnType<typeof connectMessagingAccount>>;
 
@@ -75,6 +78,46 @@ describe('Gmail onboarding recent messages import (integration)', () => {
     expect(await findImportedMessageSubjects(expectedSubjects)).toEqual(
       expectedSubjects,
     );
+  }, 60000);
+
+  it('keeps the channel in the import cycle when messages are still queued for import', async () => {
+    const messageChannelRepository =
+      getCoreRepository<MessageChannelEntity>(MessageChannelEntity);
+
+    const { workspaceId } = await messageChannelRepository.findOneByOrFail({
+      id: channel.channelId,
+    });
+
+    await messageChannelRepository.update(
+      { id: channel.channelId },
+      {
+        syncStage: MessageChannelSyncStage.MESSAGE_LIST_FETCH_PENDING,
+        syncedAt: null,
+      },
+    );
+
+    gmail.serveMessageList([sentMessages[0]]);
+
+    await global.app
+      .get<CacheStorageService>(CacheStorageNamespace.ModuleMessaging, {
+        strict: false,
+      })
+      .setAdd(`messages-to-import:${workspaceId}:${channel.channelId}`, [
+        sentMessages[1].id as string,
+      ]);
+
+    await getAppProviderByClassName<OnboardingRecentMessagesImportService>(
+      'OnboardingRecentMessagesImportService',
+    ).importRecentMessages({
+      messageChannelId: channel.channelId,
+      workspaceId,
+    });
+
+    const { syncStage } = await messageChannelRepository.findOneByOrFail({
+      id: channel.channelId,
+    });
+
+    expect(syncStage).toEqual(MessageChannelSyncStage.MESSAGES_IMPORT_PENDING);
   }, 60000);
 
   it('does not hand the channel back while another writer owns the sync stage', async () => {
