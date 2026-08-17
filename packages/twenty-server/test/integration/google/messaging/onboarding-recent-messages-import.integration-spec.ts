@@ -3,12 +3,17 @@ import {
   MessageChannelSyncStage,
 } from 'twenty-shared/types';
 
+import { MessageChannelEntity } from 'src/engine/metadata-modules/message-channel/entities/message-channel.entity';
+import { type MessageChannelSyncStatusService } from 'src/modules/messaging/common/services/message-channel-sync-status.service';
+
 import { getGmailMessageSubject } from 'test/integration/google/mocks/gmail-message-subject.util';
 import { gmailMessage } from 'test/integration/google/mocks/gmail-message.util';
 import { setupGoogleMock } from 'test/integration/google/mocks/setup-google-mock.util';
 import { connectMessagingAccount } from 'test/integration/utils/connect-messaging-account.util';
 import { expectEventually } from 'test/integration/utils/expect-eventually.util';
 import { findImportedMessageSubjects } from 'test/integration/utils/find-imported-records.util';
+import { getAppProviderByClassName } from 'test/integration/utils/get-app-provider-by-class-name.util';
+import { getCoreRepository } from 'test/integration/utils/get-core-repository.util';
 import { queryMessageChannels } from 'test/integration/utils/query-messaging.util';
 import { runMessageChannelSync } from 'test/integration/utils/run-message-channel-sync.util';
 
@@ -69,6 +74,37 @@ describe('Gmail onboarding recent messages import (integration)', () => {
 
     expect(await findImportedMessageSubjects(expectedSubjects)).toEqual(
       expectedSubjects,
+    );
+  }, 60000);
+
+  it('does not hand the channel back while another writer owns the sync stage', async () => {
+    const messageChannelRepository =
+      getCoreRepository<MessageChannelEntity>(MessageChannelEntity);
+
+    const { workspaceId } = await messageChannelRepository.findOneByOrFail({
+      id: channel.channelId,
+    });
+
+    await messageChannelRepository.update(
+      { id: channel.channelId },
+      { syncStage: MessageChannelSyncStage.MESSAGE_LIST_FETCH_SCHEDULED },
+    );
+
+    await getAppProviderByClassName<MessageChannelSyncStatusService>(
+      'MessageChannelSyncStatusService',
+    ).markAsMessagesListFetchPending(
+      [channel.channelId],
+      workspaceId,
+      false,
+      MessageChannelSyncStage.MESSAGES_IMPORT_PENDING,
+    );
+
+    const { syncStage } = await messageChannelRepository.findOneByOrFail({
+      id: channel.channelId,
+    });
+
+    expect(syncStage).toEqual(
+      MessageChannelSyncStage.MESSAGE_LIST_FETCH_SCHEDULED,
     );
   }, 60000);
 });

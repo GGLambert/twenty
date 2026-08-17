@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 
+import { isDefined } from 'twenty-shared/utils';
 import { Any, In, Repository } from 'typeorm';
 
 import {
@@ -48,6 +49,7 @@ export class MessageChannelSyncStatusService {
     messageChannelIds: string[],
     workspaceId: string,
     preserveSyncStageStartedAt: boolean = false,
+    expectedSyncStage?: MessageChannelSyncStage,
   ) {
     if (!messageChannelIds.length) {
       return;
@@ -58,7 +60,13 @@ export class MessageChannelSyncStatusService {
     await this.globalWorkspaceOrmManager.executeInWorkspaceContext(
       async () => {
         await this.messageChannelRepository.update(
-          { id: In(messageChannelIds), workspaceId },
+          {
+            id: In(messageChannelIds),
+            workspaceId,
+            ...(isDefined(expectedSyncStage)
+              ? { syncStage: expectedSyncStage }
+              : {}),
+          },
           {
             syncStage: MessageChannelSyncStage.MESSAGE_LIST_FETCH_PENDING,
             ...(!preserveSyncStageStartedAt

@@ -91,17 +91,19 @@ export class OnboardingRecentMessagesImportService {
             messageExternalIds.length,
           );
 
-          await this.messageChannelRepository.update(
-            {
-              id: messageChannel.id,
+          const messagesLeftToImportCount =
+            await this.cacheStorage.getSetLength(
+              `messages-to-import:${workspaceId}:${messageChannel.id}`,
+            );
+
+          if (messagesLeftToImportCount === 0) {
+            await this.messageChannelSyncStatusService.markAsMessagesListFetchPending(
+              [messageChannel.id],
               workspaceId,
-              syncStage: MessageChannelSyncStage.MESSAGES_IMPORT_PENDING,
-            },
-            {
-              syncStage: MessageChannelSyncStage.MESSAGE_LIST_FETCH_PENDING,
-              syncStageStartedAt: null,
-            },
-          );
+              false,
+              MessageChannelSyncStage.MESSAGES_IMPORT_PENDING,
+            );
+          }
 
           this.logger.log(
             `WorkspaceId: ${workspaceId}, MessageChannelId: ${messageChannel.id} - Imported ${messageExternalIds.length} recent messages`,
