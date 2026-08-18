@@ -86,6 +86,7 @@ export class EmailVerificationService {
 
     const emailData = {
       link: verificationLink.toString(),
+      frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
       locale,
       isEmailUpdate:
         verificationTrigger === EmailVerificationTrigger.EMAIL_UPDATE,

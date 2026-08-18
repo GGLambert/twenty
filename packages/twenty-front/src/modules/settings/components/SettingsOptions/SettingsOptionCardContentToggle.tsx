@@ -95,7 +95,7 @@ export const SettingsOptionCardContentToggle = ({
             onChange={onChange}
             disabled={disabled}
             toggleSize="small"
-            color={advancedMode ? theme.color.yellow : theme.color.blue}
+            color={advancedMode ? theme.color.yellow : theme.accent.primary}
             centered={toggleCentered}
           />
         </StyledSettingsCardToggleButtonContainer>

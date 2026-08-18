@@ -44,7 +44,7 @@ const StyledThreadIcon = styled.div<{ $isArchived: boolean }>`
   color: ${({ $isArchived }) =>
     $isArchived
       ? themeCssVariables.font.color.tertiary
-      : themeCssVariables.color.blue};
+      : themeCssVariables.accent.primary};
   display: flex;
   justify-content: center;
   padding: ${themeCssVariables.spacing[1]};

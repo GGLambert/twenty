@@ -332,6 +332,7 @@ export class BillingReminderService {
               'WORKSPACE_INACTIVE_DAYS_BEFORE_SOFT_DELETION',
             ),
             link: billingSettingsUrl,
+            frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
             locale,
           }),
         };
@@ -344,6 +345,7 @@ export class BillingReminderService {
             trialEndsAt: reminder.trialEndsAt,
             interval: reminder.interval,
             link: billingSettingsUrl,
+            frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
             locale,
           }),
         };
@@ -355,6 +357,7 @@ export class BillingReminderService {
             workspaceDisplayName,
             renewsAt: reminder.renewsAt,
             link: billingSettingsUrl,
+            frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
             locale,
           }),
         };

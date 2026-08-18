@@ -43,7 +43,7 @@ export const WorkflowDiagramBaseEdge = ({
   });
 
   const stroke = selected
-    ? theme.color.blue
+    ? theme.accent.primary
     : isHovered
       ? theme.font.color.light
       : theme.border.color.strong;

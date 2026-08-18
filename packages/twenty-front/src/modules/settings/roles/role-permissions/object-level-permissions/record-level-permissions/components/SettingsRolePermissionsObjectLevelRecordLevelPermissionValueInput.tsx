@@ -72,7 +72,7 @@ const StyledReadOnlyInput = styled.div`
 `;
 
 const StyledMeText = styled.span`
-  color: ${themeCssVariables.color.blue};
+  color: ${themeCssVariables.accent.primary};
   flex-shrink: 0;
 `;
 

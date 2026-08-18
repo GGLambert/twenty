@@ -12,6 +12,7 @@ type BillingTrialConvertingEmailProps = {
   trialEndsAt: Date;
   interval: 'month' | 'year';
   link: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -24,6 +25,7 @@ export const BillingTrialConvertingEmail = ({
   trialEndsAt,
   interval,
   link,
+  frontBaseUrl,
   locale,
 }: BillingTrialConvertingEmailProps) => {
   const i18n = createI18nInstance(locale);
@@ -34,7 +36,7 @@ export const BillingTrialConvertingEmail = ({
   });
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('A heads up before your trial ends')} />
       <MainText>
         {userName?.length > 1 ? (

@@ -142,7 +142,7 @@ export const SettingsSSOSAMLForm = () => {
             <IconCheck
               size={theme.icon.size.md}
               stroke={theme.icon.stroke.lg}
-              color={theme.color.blue}
+              color={theme.accent.primary}
             />
           )}
         </StyledUploadFileContainer>

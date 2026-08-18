@@ -14,12 +14,12 @@ const StyledDataGridContainer = styled.div<{ headerRowHeight?: number }>`
   --rdg-font-size: ${themeCssVariables.font.size.sm};
   --rdg-frozen-cell-box-shadow: none;
   --rdg-header-background-color: ${themeCssVariables.background.primary};
-  --rdg-info-cell-background-color: ${themeCssVariables.color.blue};
+  --rdg-info-cell-background-color: ${themeCssVariables.accent.primary};
   --rdg-row-hover-background-color: ${themeCssVariables.background.secondary};
   --rdg-row-selected-background-color: ${themeCssVariables.background.primary};
   --rdg-row-selected-hover-background-color: ${themeCssVariables.background
     .secondary};
-  --rdg-selection-color: ${themeCssVariables.color.blue};
+  --rdg-selection-color: ${themeCssVariables.accent.primary};
   --rdg-summary-border-color: ${themeCssVariables.border.color.medium};
   --rdg-warning-cell-background-color: ${themeCssVariables.color.orange};
   --row-selected-hover-background-color: ${themeCssVariables.background

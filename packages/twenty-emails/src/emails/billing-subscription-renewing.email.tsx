@@ -11,6 +11,7 @@ type BillingSubscriptionRenewingEmailProps = {
   workspaceDisplayName: string | undefined;
   renewsAt: Date;
   link: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -22,6 +23,7 @@ export const BillingSubscriptionRenewingEmail = ({
   workspaceDisplayName,
   renewsAt,
   link,
+  frontBaseUrl,
   locale,
 }: BillingSubscriptionRenewingEmailProps) => {
   const i18n = createI18nInstance(locale);
@@ -32,7 +34,7 @@ export const BillingSubscriptionRenewingEmail = ({
   });
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Your plan renews soon')} />
       <MainText>
         {userName?.length > 1 ? (

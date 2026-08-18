@@ -74,7 +74,7 @@ const StyledRowContainer = styled.div<{ $isDropTarget: boolean }>`
   max-height: 96px;
   min-height: 24px;
   outline: ${({ $isDropTarget }) =>
-    $isDropTarget ? `1px solid ${themeCssVariables.color.blue}` : 'none'};
+    $isDropTarget ? `1px solid ${themeCssVariables.accent.primary}` : 'none'};
   outline-offset: -1px;
   overflow-y: auto;
   padding: ${themeCssVariables.spacing[1]} 0;

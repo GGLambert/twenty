@@ -11,7 +11,7 @@
 
 .iconContainer {
   align-items: center;
-  color: var(--t-color-blue);
+  color: var(--t-accent-primary);
   display: flex;
   flex-shrink: 0;
   height: 16px;
@@ -20,7 +20,7 @@
 }
 
 .message {
-  color: var(--t-color-blue);
+  color: var(--t-accent-primary);
   flex-grow: 1;
   font-family: var(--t-font-family);
   font-size: var(--t-font-size-sm);

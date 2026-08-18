@@ -114,7 +114,7 @@ const StyledScopeItem = styled.li`
 
 const StyledScopeIcon = styled.div`
   align-items: center;
-  color: ${themeCssVariables.color.blue};
+  color: ${themeCssVariables.accent.primary};
   display: flex;
   flex-shrink: 0;
   justify-content: center;

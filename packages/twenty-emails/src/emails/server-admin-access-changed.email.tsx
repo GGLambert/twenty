@@ -11,6 +11,7 @@ type ServerAdminAccessChangedEmailProps = {
   targetEmail: string;
   canAccessFullAdminPanel: boolean;
   canImpersonate: boolean;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -20,6 +21,7 @@ export const ServerAdminAccessChangedEmail = ({
   targetEmail,
   canAccessFullAdminPanel,
   canImpersonate,
+  frontBaseUrl,
   locale,
 }: ServerAdminAccessChangedEmailProps) => {
   const i18n = createI18nInstance(locale);
@@ -31,7 +33,7 @@ export const ServerAdminAccessChangedEmail = ({
   const impersonateStatus = canImpersonate ? enabledLabel : disabledLabel;
 
   return (
-    <BaseEmail locale={locale}>
+    <BaseEmail frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Server administrator access changed')} />
       <MainText>
         <Trans

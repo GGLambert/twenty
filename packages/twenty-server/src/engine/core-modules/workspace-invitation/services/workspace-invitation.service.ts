@@ -373,6 +373,7 @@ export class WorkspaceInvitationService {
             lastName: sender.name.lastName,
           },
           serverUrl: this.twentyConfigService.get('SERVER_URL'),
+          frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
           locale: sender.locale,
         };
 
