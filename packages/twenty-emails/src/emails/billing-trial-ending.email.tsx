@@ -12,6 +12,7 @@ type BillingTrialEndingEmailProps = {
   trialEndsAt: Date;
   dataRetentionDays: number;
   link: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -24,6 +25,7 @@ export const BillingTrialEndingEmail = ({
   trialEndsAt,
   dataRetentionDays,
   link,
+  frontBaseUrl,
   locale,
 }: BillingTrialEndingEmailProps) => {
   const i18n = createI18nInstance(locale);
@@ -34,7 +36,7 @@ export const BillingTrialEndingEmail = ({
   });
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Your trial is ending soon')} />
       <MainText>
         {userName?.length > 1 ? (

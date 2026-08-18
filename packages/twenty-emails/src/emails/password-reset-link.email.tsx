@@ -11,6 +11,7 @@ type PasswordResetLinkEmailProps = {
   duration: string;
   hasPassword: boolean;
   link: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -18,6 +19,7 @@ export const PasswordResetLinkEmail = ({
   duration,
   hasPassword,
   link,
+  frontBaseUrl,
   locale,
 }: PasswordResetLinkEmailProps) => {
   const i18n = createI18nInstance(locale);
@@ -27,7 +29,7 @@ export const PasswordResetLinkEmail = ({
   const ctaLabel = hasPassword ? i18n._('Reset') : i18n._('Set');
 
   return (
-    <BaseEmail locale={locale}>
+    <BaseEmail frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={headline} />
       <MainText>
         <Trans

@@ -9,7 +9,7 @@ import { HighlightedText } from 'src/components/HighlightedText';
 import { Link } from 'src/components/Link';
 import { MainText } from 'src/components/MainText';
 import { Title } from 'src/components/Title';
-import { DEFAULT_WORKSPACE_LOGO } from 'src/constants/DefaultWorkspaceLogo';
+import { getDefaultWorkspaceLogoUrl } from 'src/constants/DefaultWorkspaceLogo';
 import { capitalize } from 'src/utils/capitalize';
 import { createI18nInstance } from 'src/utils/i18n.utils';
 import { type APP_LOCALES } from 'twenty-shared/translations';
@@ -25,6 +25,7 @@ type SendApprovedAccessDomainValidationProps = {
     lastName: string;
   };
   serverUrl: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -34,6 +35,7 @@ export const SendApprovedAccessDomainValidation = ({
   workspace,
   sender,
   serverUrl,
+  frontBaseUrl,
   locale,
 }: SendApprovedAccessDomainValidationProps) => {
   const i18n = createI18nInstance(locale);
@@ -45,7 +47,7 @@ export const SendApprovedAccessDomainValidation = ({
   const senderEmail = sender.email;
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Validate domain')} />
       <MainText>
         <Trans
@@ -66,7 +68,7 @@ export const SendApprovedAccessDomainValidation = ({
       </MainText>
       <HighlightedContainer>
         <Img
-          src={workspaceLogo ?? DEFAULT_WORKSPACE_LOGO}
+          src={workspaceLogo ?? getDefaultWorkspaceLogoUrl(frontBaseUrl)}
           width={40}
           height={40}
           alt={workspace.name ?? 'Workspace logo'}

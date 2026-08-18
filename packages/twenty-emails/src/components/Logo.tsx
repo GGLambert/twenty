@@ -1,14 +1,20 @@
 import { Img } from 'react-email';
 
+import { getDefaultWorkspaceLogoUrl } from 'src/constants/DefaultWorkspaceLogo';
+
 const logoStyle = {
   marginBottom: '40px',
   backgroundColor: '#212DA3',
 };
 
-export const Logo = () => {
+type LogoProps = {
+  frontBaseUrl?: string;
+};
+
+export const Logo = ({ frontBaseUrl }: LogoProps) => {
   return (
     <Img
-      src="https://app.marcea.fr/images/marcea/logo-white.png"
+      src={getDefaultWorkspaceLogoUrl(frontBaseUrl)}
       alt="Marcea Conseil logo"
       width="160"
       height="45"

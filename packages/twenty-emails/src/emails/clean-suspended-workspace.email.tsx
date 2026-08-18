@@ -10,6 +10,7 @@ type CleanSuspendedWorkspaceEmailProps = {
   daysSinceInactive: number;
   userName: string;
   workspaceDisplayName: string | undefined;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -17,12 +18,13 @@ export const CleanSuspendedWorkspaceEmail = ({
   daysSinceInactive,
   userName,
   workspaceDisplayName,
+  frontBaseUrl,
   locale,
 }: CleanSuspendedWorkspaceEmailProps) => {
   const i18n = createI18nInstance(locale);
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Your workspace has been deleted')} />
       <MainText>
         {userName?.length > 1 ? (

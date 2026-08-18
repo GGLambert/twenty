@@ -127,6 +127,7 @@ export class CleanerWorkspaceService {
       userName: `${workspaceMember.name.firstName} ${workspaceMember.name.lastName}`,
       workspaceDisplayName: `${workspaceDisplayName}`,
       link: billingSettingsUrl,
+      frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
       locale: workspaceMember.locale,
     };
     const emailTemplate = WarnSuspendedWorkspaceEmail(emailData);
@@ -217,6 +218,7 @@ export class CleanerWorkspaceService {
       daysSinceInactive: daysSinceInactive,
       userName: `${workspaceMember.name.firstName} ${workspaceMember.name.lastName}`,
       workspaceDisplayName,
+      frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
       locale: workspaceMember.locale,
     };
     const emailTemplate = CleanSuspendedWorkspaceEmail(emailData);

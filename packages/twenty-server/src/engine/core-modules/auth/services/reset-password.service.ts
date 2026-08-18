@@ -224,6 +224,7 @@ export class ResetPasswordService {
         },
       ),
       hasPassword,
+      frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
       locale,
     };
 

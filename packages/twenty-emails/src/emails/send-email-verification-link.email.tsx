@@ -8,12 +8,14 @@ import { type APP_LOCALES } from 'twenty-shared/translations';
 
 type SendEmailVerificationLinkEmailProps = {
   link: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
   isEmailUpdate?: boolean;
 };
 
 export const SendEmailVerificationLinkEmail = ({
   link,
+  frontBaseUrl,
   locale,
   isEmailUpdate = false,
 }: SendEmailVerificationLinkEmailProps) => {
@@ -29,7 +31,7 @@ export const SendEmailVerificationLinkEmail = ({
     : i18n._('Verify Email');
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={title} />
       <MainText>
         <Trans id={bodyId} />

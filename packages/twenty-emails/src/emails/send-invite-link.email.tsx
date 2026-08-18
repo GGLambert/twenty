@@ -24,6 +24,7 @@ type SendInviteLinkEmailProps = {
     lastName: string;
   };
   serverUrl: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -32,6 +33,7 @@ export const SendInviteLinkEmail = ({
   workspace,
   sender,
   serverUrl,
+  frontBaseUrl,
   locale,
 }: SendInviteLinkEmailProps) => {
   const i18n = createI18nInstance(locale);
@@ -44,7 +46,7 @@ export const SendInviteLinkEmail = ({
   const workspaceName = workspace.name;
 
   return (
-    <BaseEmail width={333} locale={locale}>
+    <BaseEmail width={333} frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Join your team on Twenty')} />
       <MainText>
         <Trans

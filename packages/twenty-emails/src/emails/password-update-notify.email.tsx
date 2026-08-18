@@ -10,6 +10,7 @@ type PasswordUpdateNotifyEmailProps = {
   userName: string;
   email: string;
   link: string;
+  frontBaseUrl?: string;
   locale: keyof typeof APP_LOCALES;
 };
 
@@ -17,13 +18,14 @@ export const PasswordUpdateNotifyEmail = ({
   userName,
   email,
   link,
+  frontBaseUrl,
   locale,
 }: PasswordUpdateNotifyEmailProps) => {
   const i18n = createI18nInstance(locale);
   const formattedDate = i18n.date(new Date());
 
   return (
-    <BaseEmail locale={locale}>
+    <BaseEmail frontBaseUrl={frontBaseUrl} locale={locale}>
       <Title value={i18n._('Password updated')} />
       <MainText>
         {userName?.length > 1 ? (

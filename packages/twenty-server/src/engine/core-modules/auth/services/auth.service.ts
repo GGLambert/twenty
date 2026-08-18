@@ -722,6 +722,7 @@ export class AuthService {
       userName: `${user.firstName} ${user.lastName}`,
       email: user.email,
       link: this.domainServerConfigService.getBaseUrl().toString(),
+      frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
       locale: firstUserWorkspace.locale,
     });
 

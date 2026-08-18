@@ -246,6 +246,7 @@ export class AdminPanelServerAdminService {
               targetEmail: targetUser.email,
               canAccessFullAdminPanel: targetUser.canAccessFullAdminPanel,
               canImpersonate: targetUser.canImpersonate,
+              frontBaseUrl: this.twentyConfigService.get('FRONTEND_URL'),
               locale,
             });
             const html = await renderEmail(emailTemplate, { pretty: true });
