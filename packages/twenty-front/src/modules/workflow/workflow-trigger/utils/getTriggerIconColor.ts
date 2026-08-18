@@ -6,7 +6,7 @@ export const getTriggerIconColor = (
 ): string => {
   switch (triggerType) {
     case 'DATABASE_EVENT':
-      return themeCssVariables.color.blue;
+      return themeCssVariables.accent.primary;
     case 'CRON':
     case 'MANUAL':
     case 'WEBHOOK':

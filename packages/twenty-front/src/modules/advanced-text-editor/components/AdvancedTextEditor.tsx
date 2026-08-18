@@ -52,9 +52,9 @@ const StyledEditorContainer = styled.div<{
     }
 
     .variable-tag {
-      background-color: ${themeCssVariables.color.blue3};
+      background-color: ${themeCssVariables.accent.accent3};
       border-radius: ${themeCssVariables.border.radius.sm};
-      color: ${themeCssVariables.color.blue};
+      color: ${themeCssVariables.accent.primary};
       padding: ${themeCssVariables.spacing[1]};
     }
 
@@ -120,7 +120,7 @@ const StyledEditorContainer = styled.div<{
     }
 
     .ProseMirror-selectednode {
-      outline: 2px solid ${themeCssVariables.color.blue};
+      outline: 2px solid ${themeCssVariables.accent.primary};
     }
   }
 

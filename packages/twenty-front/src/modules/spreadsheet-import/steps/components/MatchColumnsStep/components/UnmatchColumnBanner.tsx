@@ -19,7 +19,7 @@ const StyledBannerContainer = styled.div<{ allMatched: boolean }>`
 const StyledText = styled.div<{ allMatched: boolean }>`
   color: ${({ allMatched }) =>
     allMatched
-      ? themeCssVariables.color.blue
+      ? themeCssVariables.accent.primary
       : themeCssVariables.font.color.secondary};
   flex: 1;
   overflow: hidden;
@@ -34,7 +34,7 @@ const StyledIconChevronDownWrapper = styled.div<{
   align-items: center;
   color: ${({ allMatched }) =>
     allMatched
-      ? themeCssVariables.color.blue
+      ? themeCssVariables.accent.primary
       : themeCssVariables.font.color.secondary};
   cursor: pointer;
   display: flex;
@@ -71,7 +71,7 @@ export const UnmatchColumnBanner = ({
     <StyledBannerContainer allMatched={allMatched}>
       <Banner>
         <IconInfoCircle
-          color={allMatched ? theme.color.blue : theme.font.color.secondary}
+          color={allMatched ? theme.accent.primary : theme.font.color.secondary}
           size={theme.icon.size.md}
         />
         {isDefined(buttonOnClick) ? (

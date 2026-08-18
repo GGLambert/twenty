@@ -1,13 +1,12 @@
 import * as RadixColors from '@radix-ui/colors';
-import { COLOR_DARK } from '@ui/theme/constants/ColorsDark';
 
 export const ACCENT_DARK = {
   primary: '#212DA3',
   secondary: '#0B126A',
-  tertiary: COLOR_DARK.blue3,
-  quaternary: COLOR_DARK.blue2,
-  accent3570: COLOR_DARK.blue8,
-  accent4060: COLOR_DARK.blue8,
+  tertiary: RadixColors.indigoDarkP3.indigo3,
+  quaternary: RadixColors.indigoDarkP3.indigo2,
+  accent3570: RadixColors.indigoDarkP3.indigo8,
+  accent4060: RadixColors.indigoDarkP3.indigo8,
   accent1: RadixColors.indigoDarkP3.indigo1,
   accent2: RadixColors.indigoDarkP3.indigo2,
   accent3: RadixColors.indigoDarkP3.indigo3,

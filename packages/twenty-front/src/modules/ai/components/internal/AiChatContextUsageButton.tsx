@@ -182,7 +182,7 @@ export const AiChatContextUsageButton = () => {
                   ? themeCssVariables.color.red
                   : percentage > 60
                     ? themeCssVariables.color.orange
-                    : themeCssVariables.color.blue
+                    : themeCssVariables.accent.primary
               }
               backgroundColor={themeCssVariables.background.tertiary}
               withBorderRadius

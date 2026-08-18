@@ -41,7 +41,7 @@ export const ContextUsageProgressRing = ({
       ? themeCssVariables.color.red
       : normalizedPercentage > 60
         ? themeCssVariables.color.orange
-        : themeCssVariables.color.blue;
+        : themeCssVariables.accent.primary;
 
   return (
     <StyledSvg width={size} height={size}>

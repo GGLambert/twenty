@@ -23,7 +23,7 @@ const StyledChipDropZone = styled.div`
 
   &::before,
   &::after {
-    background-color: ${themeCssVariables.color.blue};
+    background-color: ${themeCssVariables.accent.primary};
     border-radius: ${themeCssVariables.border.radius.sm};
     bottom: 0;
     content: '';

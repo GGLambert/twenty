@@ -30,7 +30,7 @@ const StyledIconContainer = styled.div<{ variant: AiChatBannerVariant }>`
   color: ${({ variant }) =>
     variant === 'warning'
       ? themeCssVariables.color.orange
-      : themeCssVariables.color.blue};
+      : themeCssVariables.accent.primary};
   display: flex;
   flex-shrink: 0;
   height: 16px;
@@ -42,7 +42,7 @@ const StyledMessage = styled.p<{ variant: AiChatBannerVariant }>`
   color: ${({ variant }) =>
     variant === 'warning'
       ? themeCssVariables.color.orange
-      : themeCssVariables.color.blue};
+      : themeCssVariables.accent.primary};
   flex-grow: 1;
   font-family: ${themeCssVariables.font.family};
   font-size: ${themeCssVariables.font.size.sm};

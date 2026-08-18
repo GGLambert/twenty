@@ -16,7 +16,7 @@ import { themeCssVariables } from 'twenty-ui/theme-constants';
 
 const StyledDebugRow = styled.div`
   background-color: ${themeCssVariables.color.gray3};
-  border: 1px solid ${themeCssVariables.color.blue8};
+  border: 1px solid ${themeCssVariables.accent.accent8};
   color: ${themeCssVariables.font.color.primary};
   display: flex;
   left: 250px;
