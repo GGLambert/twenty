@@ -39,17 +39,15 @@ export class WorkflowCoreSyncService {
 
     const applicationId = await this.getCustomApplicationIdOrThrow(workspaceId);
 
-    const linkedCoreWorkflowIds = await this.resolveOwnedCoreWorkflowIds(
-      workspaceId,
-      workflows,
-    );
+    const ownedUniversalIdentifierByCoreWorkflowId =
+      await this.resolveOwnedCoreWorkflows(workspaceId, workflows);
 
     const coreWorkflowIdByWorkspaceRecordId = new Map<string, string>();
 
     const coreRows = workflows.map((workflow) => {
       const isLinked =
         isNonEmptyString(workflow.coreWorkflowId) &&
-        linkedCoreWorkflowIds.has(workflow.coreWorkflowId);
+        ownedUniversalIdentifierByCoreWorkflowId.has(workflow.coreWorkflowId);
 
       const coreWorkflowId = isLinked
         ? (workflow.coreWorkflowId as string)
@@ -67,7 +65,9 @@ export class WorkflowCoreSyncService {
         )
           ? workflow.lastPublishedVersionId
           : null,
-        universalIdentifier: uuidv4(),
+        universalIdentifier:
+          ownedUniversalIdentifierByCoreWorkflowId.get(coreWorkflowId) ??
+          uuidv4(),
         applicationId,
       };
     });
@@ -84,24 +84,24 @@ export class WorkflowCoreSyncService {
   // can point it at a core row owned by another workspace. Only ids that
   // already resolve inside this workspace are honoured; anything else is
   // treated as unlinked and gets a fresh row.
-  private async resolveOwnedCoreWorkflowIds(
+  private async resolveOwnedCoreWorkflows(
     workspaceId: string,
     workflows: WorkflowWorkspaceEntity[],
-  ): Promise<Set<string>> {
+  ): Promise<Map<string, string>> {
     const candidateIds = workflows
       .map((workflow) => workflow.coreWorkflowId)
       .filter(isNonEmptyString);
 
     if (candidateIds.length === 0) {
-      return new Set();
+      return new Map();
     }
 
     const ownedRows = await this.coreWorkflowRepository.find(workspaceId, {
       where: { id: In(candidateIds) },
-      select: { id: true },
+      select: { id: true, universalIdentifier: true },
     });
 
-    return new Set(ownedRows.map((row) => row.id));
+    return new Map(ownedRows.map((row) => [row.id, row.universalIdentifier]));
   }
 
   async deleteFromCore(

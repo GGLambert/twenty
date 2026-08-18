@@ -44,17 +44,17 @@ export class WorkflowVersionCoreSyncService {
 
     const applicationId = await this.getCustomApplicationIdOrThrow(workspaceId);
 
-    const linkedCoreVersionIds = await this.resolveOwnedCoreVersionIds(
-      workspaceId,
-      workflowVersions,
-    );
+    const ownedUniversalIdentifierByCoreVersionId =
+      await this.resolveOwnedCoreVersions(workspaceId, workflowVersions);
 
     const coreVersionIdByWorkspaceRecordId = new Map<string, string>();
 
     const coreRows = workflowVersions.map((workflowVersion) => {
       const isLinked =
         isNonEmptyString(workflowVersion.coreWorkflowVersionId) &&
-        linkedCoreVersionIds.has(workflowVersion.coreWorkflowVersionId);
+        ownedUniversalIdentifierByCoreVersionId.has(
+          workflowVersion.coreWorkflowVersionId,
+        );
 
       const coreWorkflowVersionId = isLinked
         ? (workflowVersion.coreWorkflowVersionId as string)
@@ -75,7 +75,9 @@ export class WorkflowVersionCoreSyncService {
           : null,
         steps: workflowVersion.steps ?? null,
         status: workflowVersion.status as unknown as WorkflowVersionStatus,
-        universalIdentifier: uuidv4(),
+        universalIdentifier:
+          ownedUniversalIdentifierByCoreVersionId.get(coreWorkflowVersionId) ??
+          uuidv4(),
         applicationId,
       };
     });
@@ -96,27 +98,27 @@ export class WorkflowVersionCoreSyncService {
   // caller can point it at a core row owned by another workspace. Only ids
   // that already resolve inside this workspace are honoured; anything else is
   // treated as unlinked and gets a fresh row.
-  private async resolveOwnedCoreVersionIds(
+  private async resolveOwnedCoreVersions(
     workspaceId: string,
     workflowVersions: WorkflowVersionWorkspaceEntity[],
-  ): Promise<Set<string>> {
+  ): Promise<Map<string, string>> {
     const candidateIds = workflowVersions
       .map((workflowVersion) => workflowVersion.coreWorkflowVersionId)
       .filter(isNonEmptyString);
 
     if (candidateIds.length === 0) {
-      return new Set();
+      return new Map();
     }
 
     const ownedRows = await this.coreWorkflowVersionRepository.find(
       workspaceId,
       {
         where: { id: In(candidateIds) },
-        select: { id: true },
+        select: { id: true, universalIdentifier: true },
       },
     );
 
-    return new Set(ownedRows.map((row) => row.id));
+    return new Map(ownedRows.map((row) => [row.id, row.universalIdentifier]));
   }
 
   async deleteFromCore(
