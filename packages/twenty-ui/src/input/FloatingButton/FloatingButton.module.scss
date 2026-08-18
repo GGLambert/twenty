@@ -84,9 +84,9 @@
 
 // focus is gated by !disabled in the component, like the legacy call-site.
 .button[data-focus] {
-  --floating-button-border: 1px solid var(--t-color-blue);
+  --floating-button-border: 1px solid var(--t-accent-primary);
   --floating-button-box-shadow: 0 0 0 3px var(--t-color-blue3);
-  --floating-button-color: var(--t-color-blue);
+  --floating-button-color: var(--t-accent-primary);
 }
 
 .button[data-apply-shadow][data-focus] {

@@ -2,8 +2,8 @@ import * as RadixColors from '@radix-ui/colors';
 import { COLOR_LIGHT } from '@ui/theme/constants/ColorsLight';
 
 export const ACCENT_LIGHT = {
-  primary: COLOR_LIGHT.blue5,
-  secondary: COLOR_LIGHT.blue5,
+  primary: '#212DA3',
+  secondary: '#0B126A',
   tertiary: COLOR_LIGHT.blue3,
   quaternary: COLOR_LIGHT.blue2,
   accent3570: COLOR_LIGHT.blue8,

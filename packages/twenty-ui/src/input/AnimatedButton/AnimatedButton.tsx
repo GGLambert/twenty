@@ -112,10 +112,10 @@ const computeAnimatedButtonDynamicStyles = (
             : themeCssVariables.color.blue;
           if (!disabled) {
             result.hoverBackground = !inverted
-              ? themeCssVariables.color.blue10
+              ? themeCssVariables.accent.secondary
               : themeCssVariables.background.secondary;
             result.activeBackground = !inverted
-              ? themeCssVariables.color.blue12
+              ? themeCssVariables.accent.secondary
               : themeCssVariables.background.tertiary;
           } else {
             result.hoverBackground = result.background;

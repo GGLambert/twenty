@@ -23,7 +23,7 @@ const grayScale = {
 };
 
 const colors = {
-  blue40: '#5e90f2',
+  blue40: '#212DA3',
 };
 
 export const canvasTheme = {
@@ -35,7 +35,7 @@ export const canvasTheme = {
       inverted: grayScale.gray0,
       blue: colors.blue40,
     },
-    family: 'Trebuchet MS', // Google Inter not working, we need to use a web safe font, see https://templates.mailchimp.com/design/typography/
+    family: 'Inter, Arial, Helvetica, sans-serif',
     weight: {
       regular: 400,
       bold: 600,

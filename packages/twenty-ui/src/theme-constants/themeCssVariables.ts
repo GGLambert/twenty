@@ -357,7 +357,7 @@ export const themeCssVariables = {
     turquoise: 'var(--t-color-turquoise)',
     cyan: 'var(--t-color-cyan)',
     sky: 'var(--t-color-sky)',
-    blue: 'var(--t-color-blue)',
+    blue: 'var(--t-accent-primary)',
     iris: 'var(--t-color-iris)',
     violet: 'var(--t-color-violet)',
     purple: 'var(--t-color-purple)',
