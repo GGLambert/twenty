@@ -100,7 +100,10 @@ exports[`registry-derived override property maps derives the translatable proper
 {
   "agent": [],
   "applicationVariable": [],
-  "commandMenuItem": [],
+  "commandMenuItem": [
+    "label",
+    "shortLabel",
+  ],
   "connectionProvider": [],
   "fieldMetadata": [
     "description",
@@ -110,7 +113,9 @@ exports[`registry-derived override property maps derives the translatable proper
   "frontComponent": [],
   "index": [],
   "logicFunction": [],
-  "navigationMenuItem": [],
+  "navigationMenuItem": [
+    "name",
+  ],
   "objectMetadata": [
     "description",
     "labelPlural",
@@ -118,8 +123,12 @@ exports[`registry-derived override property maps derives the translatable proper
   ],
   "objectPermission": [],
   "pageLayout": [],
-  "pageLayoutTab": [],
-  "pageLayoutWidget": [],
+  "pageLayoutTab": [
+    "title",
+  ],
+  "pageLayoutWidget": [
+    "title",
+  ],
   "permissionFlag": [],
   "role": [],
   "rolePermissionFlag": [],
@@ -128,9 +137,13 @@ exports[`registry-derived override property maps derives the translatable proper
   "rowLevelPermissionPredicateGroup": [],
   "searchFieldMetadata": [],
   "skill": [],
-  "view": [],
+  "view": [
+    "name",
+  ],
   "viewField": [],
-  "viewFieldGroup": [],
+  "viewFieldGroup": [
+    "name",
+  ],
   "viewFilter": [],
   "viewFilterGroup": [],
   "viewGroup": [],
